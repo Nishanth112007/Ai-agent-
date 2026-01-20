@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Vehicle Parking Flow</title>
+
+<style>
+body{
+    font-family: Arial;
+    background:#f2f2f2;
+    text-align:center;
+}
+.box{
+    background:white;
+    width:360px;
+    margin:30px auto;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 0 10px #aaa;
+}
+.hidden{display:none;}
+
+.slot{
+    width:90px;
+    height:70px;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    margin:8px;
+    border-radius:8px;
+    background:#ddd;
+}
+.slot img{
+    width:45px;
+}
+
+button{
+    padding:8px 15px;
+    background:green;
+    color:white;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+}
+select,input{
+    width:90%;
+    padding:6px;
+    margin:6px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<div class="box" id="page1">
+<h2>🚗 Select Vehicle</h2>
+
+<select id="vehicle">
+<option value="">Select Vehicle</option>
+<option value="car">Car</option>
+<option value="bike">Bike</option>
+<option value="bus">Bus</option>
+</select>
+
+<br><br>
+<button onclick="openParking()">Next</button>
+</div>
+
+<!-- CAR PARKING PAGE -->
+<div class="box hidden" id="carPage">
+<h2>🚗 Car Parking</h2>
+
+<div class="slot">
+<img src="https://cdn-icons-png.flaticon.com/512/743/743007.png">
+</div>
+<div class="slot">Empty</div>
+<div class="slot">Empty</div>
+
+<br><br>
+<button onclick="goFood()">Next</button>
+</div>
+
+<!-- BIKE PARKING PAGE -->
+<div class="box hidden" id="bikePage">
+<h2>🏍 Bike Parking</h2>
+
+<div class="slot">
+<img src="https://cdn-icons-png.flaticon.com/512/1046/1046784.png">
+</div>
+<div class="slot">Empty</div>
+<div class="slot">Empty</div>
+
+<br><br>
+<button onclick="goFood()">Next</button>
+</div>
+
+<!-- BUS PARKING PAGE -->
+<div class="box hidden" id="busPage">
+<h2>🚌 Bus Parking</h2>
+
+<div class="slot">
+<img src="https://cdn-icons-png.flaticon.com/512/61/61212.png">
+</div>
+<div class="slot">Empty</div>
+
+<br><br>
+<button onclick="goFood()">Next</button>
+</div>
+
+<!-- FOOD PAGE -->
+<div class="box hidden" id="foodPage">
+<h2>🍽 Food Menu</h2>
+<button onclick="selectFood('Pizza',199)">Pizza ₹199</button><br><br>
+<button onclick="selectFood('Burger',99)">Burger ₹99</button>
+</div>
+
+<!-- DETAILS -->
+<div class="box hidden" id="detailsPage">
+<h2>📝 Details</h2>
+<p>Food: <span id="foodName"></span></p>
+<p>Price: ₹<span id="foodPrice"></span></p>
+
+<input id="name" placeholder="Name">
+<input id="members" type="number" placeholder="Members">
+
+<br><br>
+<button onclick="confirm()">Confirm</button>
+/*</div>
+
+<!-- SUCCESS -->
+<div class="box hidden" id="success">
+<h2>✅ Order Success</h2>
+<p>Total ₹<span id="total"></span></p>
+</div>
+
+<script>
+let price=0;
+
+function openParking(){
+    if(vehicle.value===""){
+        alert("Select vehicle");
+        return;
+    }
+    page1.classList.add("hidden");
+
+    if(vehicle.value==="car") carPage.classList.remove("hidden");
+    if(vehicle.value==="bike") bikePage.classList.remove("hidden");
+    if(vehicle.value==="bus") busPage.classList.remove("hidden");
+}
+
+function goFood(){
+    carPage.classList.add("hidden");
+    bikePage.classList.add("hidden");
+    busPage.classList.add("hidden");
+    foodPage.classList.remove("hidden");
+}
+
+function selectFood(f,p){
+    foodName.innerText=f;
+    foodPrice.innerText=p;
+    price=p;
+    foodPage.classList.add("hidden");
+    detailsPage.classList.remove("hidden");
+}
+
+function confirm(){
+    if(!name.value || !members.value){
+        alert("Fill details");
+        return;
+    }
+    total.innerText = members.value * price;
+    detailsPage.classList.add("hidden");
+    success.classList.remove("hidden");
+}
+</script>
+
+</body>
+</html>*/
+
+
+
+
+
+
+/*<!DOCTYPE html>
+<html>
+<head>
+    <title>Online Food Ordering</title>
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            background-color: #f4f4f4;
+            padding: 40px;
+        }
+
+        .page {
+            display: none;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            width: 300px;
+            margin: auto;
+        }
+
+        .active {
+            display: block;
+        }
+
+        button {
+            padding: 10px 20px;
+            background-color: green;
+            color: white;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        button:hover {
+            background-color: darkgreen;
+        }
+
+        input, select {
+            padding: 8px;
+            width: 90%;
+            margin: 8px 0;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- PAGE 1: PARKING -->
+<div class="page active" id="page1">
+    <h2>Welcome</h2>
+    <h3>Select Parking Area</h3>
+
+    <select>
+        <option>-- Select --</option>
+        <option>Car Parking</option>
+        <option>Bike Parking</option>
+    </select><br><br>
+
+    <button onclick="nextPage(1)">Next</button>
+</div>
+
+<!-- PAGE 2: FOOD -->
+<div class="page" id="page2">
+    <h2>Select Food</h2>
+
+    <input type="checkbox"> Biryani <br>
+    <input type="checkbox"> Fried Rice <br>
+    <input type="checkbox"> Parotta <br>
+    <input type="checkbox"> Meals <br><br>
+
+    Number of Food Items:
+    <input type="number" min="1"><br>
+
+    <button onclick="nextPage(2)">Next</button>
+</div>
+
+<!-- PAGE 3: BOOKING -->
+<div class="page" id="page3">
+    <h2>Booking Details</h2>
+
+    Name:
+    <input type="text"><br>
+
+    Age:
+    <input type="number"><br>
+
+    Number of Members:
+    <input type="number"><br>
+
+    Table Number:
+    <input type="number"><br>
+
+    <button onclick="nextPage(3)">Confirm</button>
+</div>
+
+<!-- PAGE 4: SUCCESS -->
+<div class="page" id="page4">
+    <h1>🎉 Booking Successful!</h1>
+    <p>Your food and table are booked.</p>
+    <h3>Thank You 😊</h3>
+</div>
+
+<script>
+    function nextPage(pageNo) {
+        document.getElementById("page" + pageNo).classList.remove("active");
+        document.getElementById("page" + (pageNo + 1)).classList.add("active");
+    }
+</script>
+
+</body>
+</html>*/
+
+
+
+*/
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Online Food Ordering & Booking</title>
+
+<style>
+body{
+    font-family: Arial;
+    background:#f2f2f2;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+.page{
+    display:none;
+    background:#fff;
+    padding:30px;
+    width:350px;
+    border-radius:10px;
+    box-shadow:0 4px 10px rgba(0,0,0,0.2);
+    text-align:center;
+}
+.active{ display:block; }
+
+button{
+    padding:10px 25px;
+    background:green;
+    color:white;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+}
+select,input{
+    width:90%;
+    padding:8px;
+    margin:8px 0;
+}
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<div class="page" id="p1">
+    <h2>🚗 Select Parking</h2>
+    <select>
+        <option>Car Parking</option>
+        <option>Bike Parking</option>
+    </select><br><br>
+    <button id="b1" type="button">Next</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="p2">
+    <h2>🍽 Select Food</h2>
+    <input type="checkbox"> Biryani<br>
+    <input type="checkbox"> Meals<br>
+    <input type="checkbox"> Fried Rice<br><br>
+    <button id="b2" type="button">Next</button>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page" id="p3">
+    <h2>📋 Booking Details</h2>
+    <input type="text" placeholder="Name">
+    <input type="number" placeholder="Age">
+    <input type="number" placeholder="Members">
+    <input type="number" placeholder="Table Number"><br><br>
+    <button id="b3" type="button">Confirm Booking</button>
+</div>
+
+<!-- PAGE 4 -->
+<div class="page" id="p4">
+    <h2>✅ Booking Successful</h2>
+    <p>Your food and table are booked.</p>
+    <button id="b4" type="button">New Booking</button>
+</div>
+
+<script>
+function show(id){
+    document.querySelectorAll('.page')
+        .forEach(p => p.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+}
+
+// Always start from parking page
+show("p1");
+
+// Navigation
+document.getElementById("b1").addEventListener("click",()=>show("p2"));
+document.getElementById("b2").addEventListener("click",()=>show("p3"));
+document.getElementById("b3").addEventListener("click",()=>show("p4"));
+document.getElementById("b4").addEventListener("click",()=>show("p1"));
+</script>
+
+</body>
+</html>*/
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Online Food Ordering & Booking</title>
+
+<style>
+body{
+    font-family: Arial;
+    background:#f2f2f2;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+.page{
+    display:none;
+    background:#fff;
+    padding:30px;
+    width:350px;
+    border-radius:10px;
+    box-shadow:0 4px 10px rgba(0,0,0,0.2);
+    text-align:center;
+}
+.active{ display:block; }
+
+button{
+    padding:10px 25px;
+    background:green;
+    color:white;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+}
+select,input{
+    width:90%;
+    padding:8px;
+    margin:8px 0;
+}
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<div class="page" id="p1">
+    <h2>🚗 Select Parking</h2>
+    <select>
+        <option>Car Parking</option>
+       <option>Bike Parking</option>
+   // </select><br><br>
+    <button id="b1" type="button">Next</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="p2">
+    <h2>🍽 Select Food</h2>
+    <input type="checkbox"> Biryani<br>
+    <input type="checkbox"> Meals<br>
+    <input type="checkbox"> Fried Rice<br><br>
+    <button id="b2" type="button">Next</button>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page" id="p3">
+    <h2>📋 Booking Details</h2>
+    <input type="text" placeholder="Name">
+    <input type="number" placeholder="Age">
+    <input type="number" placeholder="Members">
+    <input type="number" placeholder="Table Number"><br><br>
+    <button id="b3" type="button">Confirm Booking</button>
+</div>
+
+<!-- PAGE 4 -->
+<div class="page" id="p4">
+    <h2>✅ Booking Successful</h2>
+    <p>Your food and table are booked.</p>
+    <button id="b4" type="button">New Booking</button>
+</div>
+
+<script>
+function show(id){
+    document.querySelectorAll('.page')
+        .forEach(p => p.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+}
+
+// Always start from parking page
+show("p1");
+
+// Navigation
+document.getElementById("b1").addEventListener("click",()=>show("p2"));
+document.getElementById("b2").addEventListener("click",()=>show("p3"));
+document.getElementById("b3").addEventListener("click",()=>show("p4"));
+document.getElementById("b4").addEventListener("click",()=>show("p1"));
+</script>
+
+</body>
+</html>
